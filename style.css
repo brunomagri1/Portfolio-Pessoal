@@ -1,0 +1,424 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* Garante que padding e border não aumentem o tamanho dos elementos */
+  font-family: "Segoe UI", sans-serif; /* Fonte padrão para o site */
+}
+
+body {
+  background: linear-gradient(-45deg, #121212, #1f1f1f, #2c2c2c, #121212); /* Fundo com gradiente animado escuro */
+  background-size: 400% 400%; /* Faz o gradiente parecer em movimento */
+  animation: gradientMove 15s ease infinite; /* Animação suave infinita do fundo */
+  color: #e0e0e0; /* Cor clara do texto */
+  transition: background 0.3s, color 0.3s; /* Suaviza troca de tema */
+}
+/* Controla a animação do fundo em loop */
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+header {
+  background: rgba(255, 255, 255, 0.05); /* Fundo semi-transparente */
+  backdrop-filter: blur(10px); /* Efeito glassmorphism */
+  color: #fff;
+  padding: 30px 20px;
+  text-align: center; /* Espaçamento e centralização */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+nav {
+  margin-top: 20px;
+  text-align: center;
+}
+
+nav button, /* Botões com efeito vidro e hover */
+#toggle-theme {
+  margin: 5px;
+  padding: 10px 20px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  cursor: pointer;
+  text-transform: uppercase;
+  font-weight: bold;
+  backdrop-filter: blur(5px);
+  transition: all 0.3s ease-in-out;
+}
+
+nav button:hover,
+#toggle-theme:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+main {
+  max-width: 700px;
+  background: rgba(255, 255, 255, 0.06); /* Cartão com glassmorphism */
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  margin: 40px auto;
+  padding: 30px;
+}
+
+section {
+  display: none; /* Inicialmente escondidas */
+  margin-top: 20px;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  opacity: 0; /* usadas para transições suaves */
+  transform: translateY(20px);
+}
+
+section.active {
+  display: block; /* Ativa visualmente a seção */
+  opacity: 1;
+  transform: translateY(0);
+}
+
+ul {
+  margin-top: 10px;
+  padding-left: 20px;
+  list-style-type: square; /* Bullet points quadrados */
+  color: #ddd;
+}
+
+#contact {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+#contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: rgba(255, 255, 255, 0.06); /* Card com efeito vidro */
+  padding: 30px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  max-width: 600px;
+  margin: 30px auto;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+.form-group {
+  text-align: left;
+}
+
+.form-group label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+#contact-form input, /* Campos com borda transparente e glass effect */
+#contact-form textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  font-size: 1rem;
+  backdrop-filter: blur(6px);
+  transition: border-color 0.3s ease;
+}
+
+#contact-form input:focus,
+#contact-form textarea:focus {
+  outline: none;
+  border-color: #00ffaa;
+}
+/* Botão com ícone, hover animado */
+#contact-form button {
+  align-self: center;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  backdrop-filter: blur(6px);
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+#contact-form button:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.05);
+}
+/* Link estilizado como botão com blur + hover + animação */
+.linkedin-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 25px;
+  padding: 12px 20px;
+  background: rgba(0, 119, 181, 0.15);
+  color: #00b0ff;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 119, 181, 0.3);
+  backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+}
+
+.linkedin-button:hover {
+  background: rgba(0, 119, 181, 0.3);
+  transform: scale(1.05);
+}
+/* Entra suavemente de baixo para cima */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+footer {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 20px;
+  text-align: center;
+  margin-top: 40px;
+  font-size: 14px;
+  color: #aaa;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.3);
+}
+
+.dark-mode {
+  background: linear-gradient(-45deg, #0c0c0c, #1a1a1a, #2a2a2a, #0c0c0c);
+}
+
+.project-gallery {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  margin-top: 50px;
+  flex-wrap: wrap;
+}
+
+.project-thumb {
+  width: 280px;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.project-thumb:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(255, 255, 255, 0.2);
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.modal-content {
+  position: relative;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  padding: 20px;
+  border-radius: 20px;
+  max-width: 90%;
+  max-height: 80%;
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+  animation: zoomIn 0.4s ease;
+  text-align: center;
+}
+
+.modal-content img {
+  max-width: 100%;
+  max-height: 60vh;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+#modal-title {
+  color: #fff;
+  margin-top: 15px;
+  font-size: 1.2rem;
+}
+
+#close-modal {
+  position: absolute;
+  top: 10px; right: 15px;
+  font-size: 24px;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+#close-modal:hover {
+  transform: scale(1.2);
+}
+/* Ampliação suave de elementos (usado no modal) */
+@keyframes zoomIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.modal-button {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 20px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(6px);
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.modal-button:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.05);
+}
+
+.section-image {
+  display: block;
+  margin: 20px auto; /* centraliza horizontalmente */
+  width: 100%;
+  max-width: 700px;
+  height: auto;
+  border-radius: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  object-fit: cover;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.section-image:hover {
+  transform: scale(1.03);
+  box-shadow: 0 12px 28px rgba(255, 255, 255, 0.2);
+}
+
+/* Define grupos de habilidades */
+.skill-category {
+  margin-top: 30px;
+  text-align: left;
+}
+
+.skill-category h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-size: 1.3rem;
+  margin-bottom: 15px;
+}
+/* Barras horizontais de progresso */
+.skill-bar {
+  margin-bottom: 18px;
+}
+
+.skill-bar span {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: bold;
+  color: #ccc;
+}
+
+.skill-bar .bar {
+  height: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  overflow: hidden;
+  backdrop-filter: blur(3px);
+}
+/* Anima a largura até um valor alvo (via --target-width) */
+.skill-bar .fill {
+  height: 100%;
+  background: linear-gradient(90deg, #00ffd5, #00aaff);
+  border-radius: 10px;
+  animation: fillAnim 1.4s ease-out;
+}
+
+@keyframes fillAnim {
+  0% { width: 0%; }
+  100% { width: var(--target-width); }
+}
+
+#educational {
+  text-align: center;
+  padding: 30px 0;
+}
+/* Cartões de formação com blur e efeito de elevação no hover */
+.edu-entry {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 15px;
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 700px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  text-align: left;
+  color: #eee;
+  transition: transform 0.3s ease;
+}
+
+.edu-entry:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.1);
+}
+/* Ícone decorativo */
+.edu-entry i {
+  font-size: 30px;
+  color: #00ffaa;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+.edu-entry h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #fff;
+}
+
+.edu-entry p {
+  margin: 5px 0;
+  color: #ccc;
+}
+
+.edu-date {
+  font-size: 0.9rem;
+  color: #aaa;
+}

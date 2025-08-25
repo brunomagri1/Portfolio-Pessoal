@@ -1,0 +1,259 @@
+<!DOCTYPE html> <!-- Define o tipo do documento como HTML5 -->
+<html lang="pt-BR"> <!-- Define o idioma da página como português do Brasil -->
+<head>
+  <meta charset="UTF-8" /> <!-- Suporte a caracteres especiais como acentos -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/> <!-- Responsividade para mobile -->
+  <title>Portfólio Pessoal | Bruno Pereira</title> <!-- Título da aba do navegador -->
+  <link rel="stylesheet" href="style.css" /> <!-- Importa o CSS externo -->
+  <script src="https://unpkg.com/lucide@latest"></script> <!-- Biblioteca de ícones Lucide -->
+</head>
+<body>
+  <header>
+    <h1>-  Portfólio Pessoal  -</h1>
+    <h1>---------------------------</h1>
+    <h2>Bruno Andriel Magri Pereira</h2>
+
+    <!-- Navegação por botões que mostram seções diferentes -->
+    <nav aria-label="Navegação principal">
+      <button onclick="showSection('about')">Sobre</button>
+      <button onclick="showSection('projects')">Projetos</button>
+      <button onclick="showSection('skills')">Habilidades</button>
+      <button onclick="showSection('educational')">Formação</button>
+      <button onclick="showSection('contact')">Contato</button>
+    </nav>
+
+    <!-- Botão para alternar entre temas -->
+    <button id="toggle-theme" aria-label="Alternar tema">Altera tema</button>
+  </header>
+
+  <main>
+    <!-- Seção "Sobre Mim" -->
+    <section id="about" class="active">
+      <h2>Sobre Mim</h2>
+      <img src="img/imagem_bruno_1.jpeg" class="section-image" alt="Foto de Bruno Andriel">
+      <p> <!-- Descrição pessoal -->
+        Meu nome é Bruno, tenho 22 anos e moro em Rio Claro - SP, atualmente estou cursando a Graduação em Engenharia de Software, trabalho na área de T.I porém não como desenvolvedor, gosto bastante da tecnologia e inovação. Busco aprendizado constante em desenvolvimento Front-End e Back-End, com foco em projetos escaláveis e interfaces modernas e acessíveis. Nas horas vagas gosto de jogar videogames, praticar esportes e claro descansar.
+      </p>
+    </section>
+
+<!-- Seção "Projetos" com galeria de imagens clicáveis -->
+    <section id="projects">
+  <h2>Projetos</h2>
+  <ul>
+    <h4>Apresento-lhes, alguns dos projetos com as linguagens que atualmente mais utilizamos para o desenvolvimento Front-End!</h4>
+  </ul>
+
+  <!-- Galeria com miniaturas -->
+  <div class="project-gallery">
+    <!-- Cada imagem tem atributos personalizados para o modal -->
+  <img src="img/projetocloneyugiho.jpeg" alt="Projeto Yu-Gi-Ho" class="project-thumb"
+       data-full="img/projetocloneyugiho.jpeg" data-title="Projeto Yu-Gi-Oh Clone"
+       data-link="https://brunomagri1.github.io/Clone-Yu-Gi-Ho/">
+
+  <img src="img/projetospotifyclone.jpeg" alt="Projeto SpotifyClone" class="project-thumb"
+       data-full="img/projetospotifyclone.jpeg" data-title="Spotify Clone"
+       data-link="https://brunomagri1.github.io/Spotify_Clone/">
+
+  <img src="img/projetopinterest.jpeg" alt="Projeto PinterestClone" class="project-thumb"
+       data-full="img/projetopinterest.jpeg" data-title="Pinterest Clone"
+       data-link="https://brunomagri1.github.io/Clone-Homepage-do-Pinterest/">
+</div>
+
+</section>
+
+<!-- Modal para ampliar projetos ao clicar -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <span id="close-modal">&times;</span> <!-- Botão de fechar -->
+    <img id="modal-image" src="" alt=""> <!-- Imagem ampliada -->
+    <p id="modal-title"></p> <!-- Título do projeto -->
+    <a id="modal-link" href="#" target="_blank" class="modal-button">🔗 Acessar Projeto</a> 
+  </div>
+</div>
+
+<!-- Seção de habilidades com barras de progresso -->
+    <section id="skills">
+  <h2>Habilidades</h2>
+
+  <!-- Front-End -->
+  <div class="skill-category">
+    <h3><i data-lucide="layout-template"></i> Front-End</h3>
+    <!-- Cada barra representa um nível de conhecimento -->
+    <div class="skill-bar">
+      <span>HTML</span>
+      <div class="bar"><div class="fill" style="width: 65%"></div></div>
+    </div>
+    <div class="skill-bar">
+      <span>CSS</span>
+      <div class="bar"><div class="fill" style="width: 65%"></div></div>
+    </div>
+    <div class="skill-bar">
+      <span>JavaScript</span>
+      <div class="bar"><div class="fill" style="width: 65%"></div></div>
+    </div>
+  </div>
+
+  <!-- Back-End -->
+  <div class="skill-category">
+    <h3><i data-lucide="server-cog"></i> Back-End & Bancos</h3>
+    <div class="skill-bar">
+      <span>MySQL</span>
+      <div class="bar"><div class="fill" style="width: 85%"></div></div>
+    </div>
+    <div class="skill-bar">
+      <span>NoSQL</span>
+      <div class="bar"><div class="fill" style="width: 60%"></div></div>
+    </div>
+  </div>
+
+  <!-- Outros -->
+  <div class="skill-category">
+    <h3><i data-lucide="git-branch-plus"></i> Versionamento</h3>
+    <div class="skill-bar">
+      <span>Git</span>
+      <div class="bar"><div class="fill" style="width: 75%"></div></div>
+    </div>
+    <div class="skill-bar">
+      <span>GitHub</span>
+      <div class="bar"><div class="fill" style="width: 75%"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Seção de formação educacional -->
+<section id="educational">
+  <h2>Formação Educacional</h2>
+  <img src="img/uninterfaculdade.jpeg" class="section-image" alt="Imagem da instituição de ensino">
+
+  <div class="edu-entry">
+    <i data-lucide="graduation-cap"></i>
+    <div>
+      <h3>Engenharia de Software</h3>
+      <p>Centro Universitário Internacional UNINTER</p>
+      <span class="edu-date">2025 – Presente</span>
+    </div>
+  </div>
+
+  <div class="edu-entry">
+    <i data-lucide="globe"></i>
+    <div>
+      <h3>Curso de Inglês</h3>
+      <p>Curso complementar • Básico/Intermediário/Avançado</p>
+      <span class="edu-date">2025 - Presente</span>
+    </div>
+  </div>
+</section>
+
+<!-- Formulário de contato -->
+   <section id="contact">
+  <h2>Contato</h2>
+  <img src="img/contato.jpeg" class="section-image" alt="Imagem de contato">
+
+  <form id="contact-form"> <!-- Campo nome -->
+    <div class="form-group">
+      <label for="name"><i data-lucide="user"></i> Nome:</label>
+      <input type="text" id="name" name="name" required placeholder="Digite seu nome">
+    </div>
+
+    <div class="form-group"> <!-- Campo email -->
+      <label for="email"><i data-lucide="mail"></i> Email:</label>
+      <input type="email" id="email" name="email" required placeholder="Digite seu email">
+    </div>
+
+    <div class="form-group"> <!-- Campo mensagem -->
+      <label for="message"><i data-lucide="message-square"></i> Mensagem:</label>
+      <textarea id="message" name="message" required placeholder="Escreva sua mensagem..."></textarea>
+    </div>
+
+    <button type="submit"> <!-- Botão de envio -->
+      <i data-lucide="send"></i> Enviar
+    </button>
+  </form>
+
+  <p id="form-message"></p> <!-- Confirmação do envio -->
+
+  <!-- Botão com link para o LinkedIn -->
+  <a href="https://www.linkedin.com/in/brunomagri1/" target="_blank" class="linkedin-button">
+    <i data-lucide="linkedin"></i> Meu LinkedIn
+  </a>
+</section>
+
+
+  </main>
+<!-- Rodapé com direitos autorais -->
+  <footer>
+    <p>&copy; 2025 <strong>Bruno Andriel Magri Pereira</strong>. Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    function showSection(id) {
+      document.querySelectorAll('main section').forEach(section => {
+        section.classList.remove('active');
+      });
+      document.getElementById(id).classList.add('active');
+    }
+
+    const toggle = document.getElementById('toggle-theme');
+    const storedTheme = localStorage.getItem('theme');
+
+    if (storedTheme === 'dark') {
+      document.body.classList.add('dark-mode');
+      toggle.textContent = '☀️ Alterar tema';
+    }
+
+    toggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      const isDark = document.body.classList.contains('dark-mode');
+      toggle.textContent = isDark ? '☀️ Alterar tema' : '🌙 Alterar tema';
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.getElementById('form-message').textContent = 'Mensagem enviada com sucesso!';
+      this.reset();
+    });
+
+    lucide.createIcons();
+
+document.querySelectorAll('.project-thumb').forEach(img => {
+  img.addEventListener('click', () => {
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modal-image');
+    const modalTitle = document.getElementById('modal-title');
+
+    modalImg.src = img.getAttribute('data-full');
+    modalTitle.textContent = img.getAttribute('data-title');
+    modal.style.display = 'flex';
+  });
+});
+
+document.getElementById('close-modal').addEventListener('click', () => {
+  document.getElementById('modal').style.display = 'none';
+});
+
+// Fecha ao clicar fora
+document.getElementById('modal').addEventListener('click', (e) => {
+  if (e.target.id === 'modal') {
+    document.getElementById('modal').style.display = 'none';
+  }
+});
+
+document.querySelectorAll('.project-thumb').forEach(img => {
+  img.addEventListener('click', () => {
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modal-image');
+    const modalTitle = document.getElementById('modal-title');
+    const modalLink = document.getElementById('modal-link');
+
+    modalImg.src = img.getAttribute('data-full');
+    modalTitle.textContent = img.getAttribute('data-title');
+    modalLink.href = img.getAttribute('data-link');
+
+    modal.style.display = 'flex';
+  });
+});
+
+  </script>
+</body>
+</html>
